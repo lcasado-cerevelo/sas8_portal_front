@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "SAS8 Portal",
+    "slug": "sas8-portal",
+    "version": "1.0.0",
+    "sdkVersion": "54.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#1a3a4a"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.innovasyst.sas8portal"
+    },
+    "android": {
+      "adaptiveIcon": { "backgroundColor": "#1a3a4a" },
+      "package": "com.innovasyst.sas8portal"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "scheme": "sas8portal",
+    "plugins": ["expo-router", "expo-secure-store"],
+    "experiments": { "typedRoutes": true }
+  }
+}

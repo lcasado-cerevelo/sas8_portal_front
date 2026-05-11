@@ -1,0 +1,195 @@
+:root {
+  --sas-primary: #1a3a4a;
+  --sas-teal: #17a589;
+  --sas-red: #e74c3c;
+  --sas-card: #ffffff;
+  --sas-page: #f0f3f4;
+  --sas-border: #d5dbdb;
+  --sas-border-light: #eaecee;
+  --sas-text: #2c3e50;
+  --sas-muted: #7f8c8d;
+  --sas-placeholder: #95a5a6;
+  --sas-disabled: #ecf0f1;
+}
+
+/* JSON Forms should visually match app/(auth)/register.tsx FormField/Card */
+.vertical-layout,
+.horizontal-layout,
+.group-layout {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--sas-text);
+  box-sizing: border-box;
+}
+
+.vertical-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+.horizontal-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  row-gap: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 760px) {
+  .horizontal-layout { grid-template-columns: 1fr; }
+}
+
+.group-layout {
+  border: 0 !important;
+  margin: 0 0 4px 0 !important;
+  padding: 0 !important;
+  min-width: 0;
+}
+
+.group-layout > legend {
+  display: none !important;
+}
+
+.control {
+  margin: 0 0 12px 0 !important;
+  padding: 0 !important;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.control > label,
+.control label,
+label.control-label {
+  display: block;
+  font-size: 11px !important;
+  line-height: 16px !important;
+  font-weight: 600 !important;
+  color: var(--sas-muted) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.4px !important;
+  margin: 0 0 4px 0 !important;
+  padding: 0 !important;
+}
+
+.control label span,
+.control .required {
+  color: var(--sas-red) !important;
+}
+
+.control input,
+.control select,
+.control textarea,
+input.input,
+select.input,
+textarea.input {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--sas-border) !important;
+  border-radius: 3px !important;
+  background: var(--sas-card) !important;
+  color: var(--sas-text) !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 18px !important;
+  padding: 8px 10px !important;
+  min-height: 32px !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.control select,
+select.input {
+  height: 34px !important;
+  cursor: pointer !important;
+}
+
+.control textarea,
+textarea.input {
+  min-height: 80px !important;
+  resize: vertical;
+}
+
+.control input:focus,
+.control select:focus,
+.control textarea:focus,
+input.input:focus,
+select.input:focus,
+textarea.input:focus {
+  border-color: var(--sas-teal) !important;
+  box-shadow: 0 0 0 2px rgba(23, 165, 137, 0.12) !important;
+}
+
+.control input:disabled,
+.control select:disabled,
+.control textarea:disabled {
+  background: var(--sas-disabled) !important;
+  color: var(--sas-placeholder) !important;
+}
+
+.control input::placeholder,
+.control textarea::placeholder {
+  color: var(--sas-placeholder) !important;
+}
+
+/* Boolean controls */
+.control.trim,
+.control.boolean-control {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 32px;
+}
+
+.control.trim input[type="checkbox"],
+.control input[type="checkbox"] {
+  width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  accent-color: var(--sas-teal);
+}
+
+.control.trim label,
+.control.boolean-control label {
+  text-transform: none !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--sas-text) !important;
+  letter-spacing: 0 !important;
+  margin: 0 !important;
+}
+
+.validation,
+p.validation,
+.control .validation {
+  display: block;
+  font-size: 11px !important;
+  line-height: 15px !important;
+  color: var(--sas-red) !important;
+  margin: 3px 0 0 0 !important;
+  padding: 0 !important;
+}
+
+.validation:empty,
+p.validation:empty { display: none !important; }
+
+.input-description,
+.control .input-description,
+.control .description {
+  font-size: 11px !important;
+  color: var(--sas-placeholder) !important;
+  margin-top: 3px !important;
+}
+
+/* Hide old lookup descriptions if a legacy schema still has description: lookup:Type */
+.input-description:has(+ input),
+.control .input-description {
+  /* left intentionally styled, not hidden globally, because normalizer removes lookup descriptions */
+}
